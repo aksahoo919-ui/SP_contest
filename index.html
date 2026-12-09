@@ -228,7 +228,7 @@ nav {
 .nav-logo-text { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; line-height: 1; white-space: nowrap; }
 .nav-links { display: flex; align-items: center; gap: 1.6rem; list-style: none; }
 .nav-links a:not(.btn) {
-  position: relative; padding: 0.3rem 0;
+  position: relative; padding: 0.3rem 0; white-space: nowrap;
   font-size: 0.8rem; font-weight: 500; letter-spacing: 0.03em; color: var(--ink-soft); text-decoration: none;
   transition: color 0.2s;
 }
@@ -252,7 +252,7 @@ nav {
   font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; color: var(--ink); text-decoration: none;
 }
 .mobile-menu .btn { margin-top: 1.25rem; }
-@media (max-width: 1140px) {
+@media (max-width: 1220px) {
   .nav-links { display: none; }
   .hamburger { display: flex; }
   .nav-mobile-register { display: inline-flex; }
@@ -396,6 +396,18 @@ nav {
 .kit-img img { width: 100%; height: auto; box-shadow: 0 1px 2px rgba(36,26,18,0.12); }
 .kit-item figcaption { margin-top: 0.85rem; font-size: var(--fs-sm); font-weight: 500; color: var(--ink); line-height: 1.4; }
 .kit-wa-note { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+
+/* For parents — book cover beside a short pitch for the Smart Parenting page */
+.parents-promo { border-bottom: 1px solid var(--rule); }
+.parents-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.parents-book { display: block; width: clamp(140px, 17vw, 200px); }
+.parents-book img { width: 100%; height: auto; box-shadow: 0 18px 40px rgba(36,26,18,0.18); }
+.parents-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
+.parents-note { font-size: var(--fs-sm); color: var(--ink-soft); }
+@media (max-width: 700px) {
+  .parents-grid { grid-template-columns: 1fr; }
+  .parents-book { width: 150px; }
+}
 @media (max-width: 900px) {
   .kit-grid { grid-template-columns: 1fr; align-items: start; }
 }
@@ -729,6 +741,7 @@ footer { background: #15100C; color: var(--on-dark-soft); }
       <li><a href="#faqs">FAQs</a></li>
       <li><a href="#donate">Donate</a></li>
       <li><a href="#volunteer">Volunteer</a></li>
+      <li><a href="parents/">For Parents</a></li>
       <li><a href="#join-whatsapp" class="btn btn-wa nav-cta">Join WhatsApp Group <svg class="icon"><use href="#i-arrow"/></svg></a></li>
     </ul>
     <a href="#join-whatsapp" class="btn btn-wa nav-mobile-register">Join WhatsApp Group</a>
@@ -744,6 +757,7 @@ footer { background: #15100C; color: var(--on-dark-soft); }
     <a href="#faqs" onclick="closeMobile()">FAQs</a>
     <a href="#donate" onclick="closeMobile()">Donate</a>
     <a href="#volunteer" onclick="closeMobile()">Volunteer</a>
+    <a href="parents/">For Parents</a>
     <a href="#join-whatsapp" class="btn btn-wa m-cta">Join WhatsApp Group <svg class="icon"><use href="#i-arrow"/></svg></a>
   </div>
 </nav>
@@ -889,6 +903,22 @@ footer { background: #15100C; color: var(--on-dark-soft); }
       </div>
     </div>
     <p class="notice kit-wa-note" data-reveal><svg class="icon"><use href="#i-megaphone"/></svg><span>Joining the WhatsApp group is <strong>mandatory</strong> for all students — the answer submission link is shared only there. <a href="#join-whatsapp">Join WhatsApp group →</a></span></p>
+  </div>
+</section>
+
+<!-- FOR PARENTS — links to the Smart Parenting page -->
+<section class="section parents-promo" id="parents">
+  <div class="container parents-grid">
+    <a href="parents/" class="parents-book wipe" aria-hidden="true" tabindex="-1"><img src="images/parenting-book.jpg" alt="" width="148" height="200" loading="lazy" /></a>
+    <div>
+      <p class="eyebrow">For Parents · 100% Free</p>
+      <h2 class="section-title">Smart <span class="shimmer">Parenting</span> <span class="stripe"><span>Contest</span></span></h2>
+      <p class="section-lead" data-reveal>Parents can take part too. Every participating student gets a free <em>Smart Parenting</em> guidebook for their parents, with free live online parenting sessions, a certificate and national prizes — BGauss electric scooters for the top 3 parents and smart watches for the next 6.</p>
+      <div class="parents-actions" data-reveal style="--i:1">
+        <a href="parents/" class="btn btn-primary">Explore Smart Parenting <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <span class="parents-note">No separate form or fee for parents</span>
+      </div>
+    </div>
   </div>
 </section>
 
